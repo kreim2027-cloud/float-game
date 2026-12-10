@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0c1116">
+<meta name="mobile-web-app-capable" content="yes">
+<title>العوامة في الشارع</title>
+<link rel="icon" href="assets/hero_tube.png">
+<style>
+  @font-face{font-family:'Cairo';src:url('assets/cairo-ar.woff2') format('woff2');font-weight:400 900;font-display:block;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+20AC,U+00A0}
+  @font-face{font-family:'Cairo';src:url('assets/cairo-lat.woff2') format('woff2');font-weight:400 900;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#0c1116}
+  body{display:flex;align-items:center;justify-content:center;
+       font-family:'Cairo',system-ui,-apple-system,sans-serif;
+       -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+  #c{display:block;touch-action:none;background:#0c1116}
+  #load{position:fixed;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;
+        background:#0c1116;color:#cfe3ef;font-size:16px;transition:opacity .35s ease;z-index:5}
+  #load .bar{width:150px;height:5px;border-radius:3px;background:#1e2a33;overflow:hidden}
+  #load .bar i{display:block;height:100%;width:0%;background:#4fc3f7;transition:width .2s}
+  #load.gone{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="load"><div>جاري التحميل…</div><div class="bar"><i id="lb"></i></div></div>
+<script src="render.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
