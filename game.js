@@ -35,8 +35,8 @@
     hLog = Math.min(hLog, 1000);
     H = Math.round(hLog); playerY = H - 180;
     G.H = H; G.playerY = playerY;
-    G.jumpBtn = { x: W - 70, y: H - 104, r: 41 };
-    dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    G.jumpBtn = { x: W - 68, y: H - 100, r: 38 };
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = Math.round(W * scale * dpr);
     cv.height = Math.round(H * scale * dpr);
     cv.style.width = Math.round(W * scale) + 'px';

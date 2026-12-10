@@ -181,35 +181,39 @@
       }
       // the main pool: a few overlapping blobs so it never reads as an egg
       ctx.save();
-      const blobs = [[0, 0, 46, 26], [-30, 6, 26, 15], [26, -5, 24, 14], [8, 12, 28, 14]];
+      // deep-water rim first so the pool separates from the wet road
+      ctx.fillStyle = 'rgba(28,84,120,.45)';
+      ctx.beginPath(); ctx.ellipse(290, midY + 1, 51, 30, 0, 0, 7); ctx.fill();
+      const blobs = [[0, 0, 46, 26], [-30, 7, 27, 15], [26, -5, 25, 14], [9, 13, 29, 15]];
       for (const bl of blobs) {
         const pg = ctx.createRadialGradient(290 + bl[0], midY + bl[1], 2, 290 + bl[0], midY + bl[1], bl[2]);
-        pg.addColorStop(0, 'rgba(232,250,255,.80)'); pg.addColorStop(.6, 'rgba(150,212,240,.72)');
-        pg.addColorStop(1, 'rgba(110,180,215,.10)');
+        pg.addColorStop(0, 'rgba(198,240,255,.95)'); pg.addColorStop(.5, 'rgba(96,186,226,.92)');
+        pg.addColorStop(1, 'rgba(46,120,165,.12)');
         ctx.fillStyle = pg; ctx.beginPath(); ctx.ellipse(290 + bl[0], midY + bl[1], bl[2], bl[3], 0, 0, 7); ctx.fill();
       }
-      ctx.strokeStyle = 'rgba(70,120,150,.28)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.ellipse(290, midY + 16, 44, 12, 0, 0, 7); ctx.stroke();
-      ctx.strokeStyle = 'rgba(255,255,255,.42)'; ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.ellipse(292, midY - 2, 38, 19, .08, .35, 2.2); ctx.stroke();
+      // sky reflection on the water
+      ctx.strokeStyle = 'rgba(226,246,255,.80)'; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.ellipse(292, midY - 3, 36, 17, .07, .5, 2.1); ctx.stroke();
+      ctx.strokeStyle = 'rgba(70,120,150,.30)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(290, midY + 15, 42, 11, 0, .2, 2.9); ctx.stroke();
       // ripples
       for (let i = 0; i < 2; i++) {
         const ph = (t * .55 + i * .5) % 1;
-        ctx.strokeStyle = 'rgba(255,255,255,' + (0.34 * (1 - ph)).toFixed(3) + ')';
-        ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.ellipse(290, midY, 16 + ph * 34, 9 + ph * 19, 0, 0, 7); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,' + (0.30 * (1 - ph)).toFixed(3) + ')';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.ellipse(290, midY, 14 + ph * 33, 8 + ph * 18, 0, 0, 7); ctx.stroke();
       }
-      ctx.fillStyle = 'rgba(255,255,255,.72)';
-      ctx.beginPath(); ctx.ellipse(272, midY - 10, 12, 3.2, -.45, 0, 7); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(300, midY + 8, 7, 2.2, .35, 0, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.65)';
+      ctx.beginPath(); ctx.ellipse(271, midY - 11, 11, 2.6, -.45, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(301, midY + 9, 6, 1.8, .35, 0, 7); ctx.fill();
       ctx.restore();
       // burst pipe against the right kerb, water spraying into the road
-      spr(ctx, IMG.pipe, 374, midY, 98, 98, -Math.PI / 2);
+      spr(ctx, IMG.pipe, 378, midY - 6, 96, 96, -Math.PI / 2);
       const pulse = .80 + Math.sin(t * 6.5) * .13;
       spr(ctx, IMG.splash, 352, midY, 66 * pulse, 66 * pulse, 0);
       // the worker fixing it
-      shadow(ctx, 379, midY - 2, 20, 9, .32);
-      spr(ctx, IMG.worker, 378, midY - 14, 50, 47, 0);
+      shadow(ctx, 374, midY + 40, 20, 9, .32);
+      spr(ctx, IMG.worker, 373, midY + 28, 50, 47, 0);
       // cones on the kerb line, clear of the lanes
       spr(ctx, IMG.cone, 47, top + 14, 24, 24, 0);
       spr(ctx, IMG.cone, 353, top + 14, 24, 24, 0);
@@ -262,9 +266,10 @@
   }
 
   function drawPlayer(ctx, G) {
+    if (G.state === 'menu') return;
     const P = G.P, H = G.H;
     const h = G.jumpH(), y = G.playerY - h * 40;
-    const size = 70 * (1 + h * .10);
+    const size = 70 * (1 + h * .18);
     if (G.state === 'over') {
       shadow(ctx, P.x + 44, G.playerY + 6, 30, 14, .30);
       spr(ctx, IMG.hero_tube, P.x + 46, G.playerY - 2, 58, 58, .7);
@@ -278,7 +283,7 @@
     wg.addColorStop(0, 'rgba(220,245,255,.85)'); wg.addColorStop(1, 'rgba(200,235,255,0)');
     ctx.fillStyle = wg; ctx.beginPath(); ctx.ellipse(P.x, G.playerY + 18, 34, 20, 0, 0, 7); ctx.fill();
     ctx.restore();
-    shadow(ctx, P.x, G.playerY + 12, 30 - h * 9, 15 - h * 5, .34 - h * .18);
+    shadow(ctx, P.x, G.playerY + 14 + h * 16, 31 - h * 13, 15 - h * 6, .36 - h * .22);
     spr(ctx, IMG.hero_tube, P.x, y, size, size, clamp(P.vx / 1400, -.22, .22));
   }
 
@@ -373,23 +378,30 @@
     const H = G.H;
     ctx.save();
     const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, 'rgba(4,10,16,.72)'); g.addColorStop(.55, 'rgba(4,10,16,.55)'); g.addColorStop(1, 'rgba(4,10,16,.86)');
+    g.addColorStop(0, 'rgba(4,10,16,.80)'); g.addColorStop(.42, 'rgba(4,10,16,.62)');
+    g.addColorStop(.72, 'rgba(4,10,16,.42)'); g.addColorStop(1, 'rgba(4,10,16,.72)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     ctx.restore();
-    txt(ctx, 'العوامة', W / 2, H * .30, 52, '900', '#ffffff', 'center');
-    txt(ctx, 'في الشارع', W / 2, H * .30 + 34, 20, '700', '#8fd8ff', 'center');
+    // hero: the tube itself
+    const hy = H * .615;
+    const glow = ctx.createRadialGradient(W / 2, hy, 8, W / 2, hy, 130);
+    glow.addColorStop(0, 'rgba(255,190,90,.30)'); glow.addColorStop(1, 'rgba(255,190,90,0)');
+    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(W / 2, hy, 130, 0, 7); ctx.fill();
+    shadow(ctx, W / 2, hy + 46, 52, 22, .40);
+    spr(ctx, IMG.hero_tube, W / 2, hy, 126, 126, Math.sin(G.time * .8) * .05);
+    txt(ctx, 'العوامة', W / 2, H * .215, 54, '900', '#ffffff', 'center');
+    txt(ctx, 'في الشارع', W / 2, H * .215 + 32, 19, '700', '#8fd8ff', 'center');
     const lines = [
-      'عوامة بتنزلق في الشارع من فوق',
-      'المس نص الشمال أو اليمين تلف — العربية بتزحلق',
-      'فوق وتحت يسرّع ويبطّأ (الكيبورد)',
-      'خبطة واحدة وتقع من العوامة'
+      'عوامة بتنزلق في الشارع، من فوق',
+      'المس نص الشمال أو اليمين تلف — بزحلقة',
+      'عربيات وناس، وخبطة واحدة وتقع'
     ];
-    lines.forEach((l, i) => txt(ctx, l, W / 2, H * .30 + 78 + i * 26, 14, '600', 'rgba(226,240,250,.90)', 'center'));
-    txt(ctx, 'جوه منطقة الدعم بس تقدر تنط', W / 2, H * .30 + 78 + lines.length * 26 + 12, 14, '800', '#ffe082', 'center');
-    const a = .55 + Math.sin(G.time * 3) * .45;
+    lines.forEach((l, i) => txt(ctx, l, W / 2, H * .215 + 74 + i * 24, 13.5, '600', 'rgba(226,240,250,.88)', 'center'));
+    txt(ctx, 'جوه منطقة الدعم بس تقدر تنط', W / 2, H * .215 + 74 + lines.length * 24 + 10, 13.5, '800', '#ffe082', 'center');
+    const a = .58 + Math.sin(G.time * 3) * .42;
     ctx.save(); ctx.globalAlpha = a;
-    ctx.fillStyle = 'rgba(79,195,247,.95)'; rr(ctx, W / 2 - 78, H * .74, 156, 48, 24); ctx.fill(); ctx.restore();
-    txt(ctx, 'المس عشان تبدأ', W / 2, H * .74 + 32, 18, '900', '#04202c', 'center');
+    ctx.fillStyle = 'rgba(79,195,247,.95)'; rr(ctx, W / 2 - 82, H * .815, 164, 50, 25); ctx.fill(); ctx.restore();
+    txt(ctx, 'المس عشان تبدأ', W / 2, H * .815 + 33, 18, '900', '#04202c', 'center');
   }
 
   function drawOver(ctx, G) {
